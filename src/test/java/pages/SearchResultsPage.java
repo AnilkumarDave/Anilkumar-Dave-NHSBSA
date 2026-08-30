@@ -21,14 +21,43 @@ public class SearchResultsPage {
         this.driver = driver;
     }
 
-    public String getSearchResultsHeading(){
-        return driver.findElement(searchResultsHeading).getText();
+    public String getSearchResultsHeading() {
+        WebDriverWait wait =
+                new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        return wait.until(
+                ExpectedConditions.visibilityOfElementLocated(searchResultsHeading)
+        ).getText();
     }
 
     public void sortByNewestDatePosted(){
         Select sort = new Select(driver.findElement(sortByDropdown));
         sort.selectByVisibleText("Date Posted (newest)");
+
     }
+
+    public List<String> getSortByOptions() {
+        Select sort = new Select(driver.findElement(sortByDropdown));
+
+        return sort.getOptions()
+                .stream()
+                .map(WebElement::getText)
+                .toList();
+    }
+
+    public String getSelectedSortOption() {
+        WebDriverWait wait =
+                new WebDriverWait(driver, Duration.ofSeconds(10));
+
+        WebElement sortElement = wait.until(
+                ExpectedConditions.visibilityOfElementLocated(sortByDropdown)
+        );
+
+        Select sort = new Select(sortElement);
+
+        return sort.getFirstSelectedOption().getText();
+    }
+
 
     public List<String> getPublicationDates(){
         WebDriverWait wait =
